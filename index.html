@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Night I Was Called a Warrior — Jeff Kisling</title>
+<style>
+  :root {
+    --bg: #0d1219;
+    --surface: #111b28;
+    --border: #1e2d3e;
+    --gold: #c8a951;
+    --gold-dim: #8a6a2a;
+    --text: #d8cdb8;
+    --text-dim: #8a7a5a;
+    --text-light: #f0e8d0;
+    --navy: #1a2a4a;
+    --accent: #2a4a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13, 18, 25, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    backdrop-filter: blur(8px);
+  }
+  .nav-inner {
+    max-width: 860px; margin: 0 auto; padding: 0 20px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .nav-title {
+    font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-right: 12px; flex-shrink: 0;
+  }
+  .nav-link {
+    font-size: 0.7rem; color: var(--text-dim); text-decoration: none;
+    padding: 3px 8px; border-radius: 3px; border: 1px solid transparent;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--gold); border-color: var(--border);
+    background: var(--surface);
+  }
+
+  /* ── HERO ────────────────────────────── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 100px 20px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  /* rain lines in hero */
+  .rain-line {
+    position: absolute; width: 1px;
+    background: linear-gradient(to bottom, transparent, #3a6a8a44, transparent);
+    animation: rain-fall linear infinite;
+    pointer-events: none;
+  }
+  @keyframes rain-fall { to { transform: translateY(100vh); } }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; }
+  .hero-eyebrow {
+    font-size: 0.75rem; color: var(--gold-dim); letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.2rem); color: var(--text-light);
+    line-height: 1.2; font-weight: bold; margin-bottom: 18px;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--gold); font-style: italic; margin-bottom: 28px;
+  }
+  .hero-desc {
+    font-size: 0.85rem; color: var(--text-dim); max-width: 500px; margin: 0 auto 36px;
+  }
+  .hero-scroll {
+    display: inline-block; font-size: 0.72rem; color: var(--text-dim);
+    border: 1px solid var(--border); padding: 8px 20px; border-radius: 3px;
+    text-decoration: none; transition: all 0.2s; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .hero-scroll:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── LAYOUT ──────────────────────────── */
+  .content {
+    max-width: 860px; margin: 0 auto; padding: 0 20px 80px;
+    display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start;
+  }
+  @media (max-width: 680px) {
+    .content { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+
+  .sidebar {
+    position: sticky; top: 80px;
+    padding-top: 40px;
+  }
+  .sidebar-section {
+    margin-bottom: 24px;
+  }
+  .sidebar-label {
+    font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-link {
+    display: block; font-size: 0.75rem; color: var(--text-dim); text-decoration: none;
+    padding: 5px 0 5px 10px; border-left: 2px solid transparent;
+    transition: all 0.2s; line-height: 1.4;
+  }
+  .toc-link:hover, .toc-link.active {
+    color: var(--gold); border-left-color: var(--gold);
+  }
+  .glossary-term {
+    font-size: 0.74rem; margin-bottom: 12px;
+  }
+  .gt-word { color: var(--gold); font-style: italic; margin-bottom: 2px; }
+  .gt-def { color: var(--text-dim); line-height: 1.5; }
+
+  /* ── ARTICLE ─────────────────────────── */
+  article { padding-top: 40px; }
+
+  .section {
+    margin-bottom: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .section:first-child { border-top: none; }
+
+  .section-num {
+    font-size: 0.7rem; color: var(--gold-dim); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 1.45rem; color: var(--text-light); font-weight: bold;
+    line-height: 1.3; margin-bottom: 22px;
+  }
+
+  p { margin-bottom: 20px; }
+
+  blockquote {
+    margin: 28px 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--gold);
+    background: var(--surface);
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  blockquote .attr {
+    display: block; margin-top: 8px; font-size: 0.75rem;
+    color: var(--text-dim); font-style: normal; text-align: right;
+  }
+
+  .highlight {
+    background: linear-gradient(90deg, rgba(200,169,81,0.12), transparent);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px; margin: 24px 0; border-radius: 0 4px 4px 0;
+    font-size: 0.9rem; color: var(--text-light);
+  }
+
+  /* ── PIVOTAL MOMENT ──────────────────── */
+  .moment-box {
+    background: var(--surface);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .moment-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .moment-label-pill {
+    display: inline-block;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold-dim);
+    padding: 2px 10px; border-radius: 10px; margin-bottom: 12px;
+  }
+  .moment-text {
+    font-size: 1.05rem; color: var(--text-light); line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ── GLOSSARY POPUP ──────────────────── */
+  .term {
+    color: var(--gold); border-bottom: 1px dotted var(--gold-dim);
+    cursor: help; position: relative;
+  }
+  .term-tip {
+    display: none;
+    position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+    background: #1a2a3a; border: 1px solid var(--border);
+    border-radius: 4px; padding: 8px 12px;
+    font-size: 0.75rem; color: var(--text); font-style: normal;
+    width: 220px; line-height: 1.5; z-index: 50;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .term:hover .term-tip { display: block; }
+
+  /* ── PEOPLE CARDS ────────────────────── */
+  .people-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px; margin: 24px 0;
+  }
+  .person-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 14px;
+    transition: border-color 0.2s;
+  }
+  .person-card:hover { border-color: var(--gold-dim); }
+  .person-icon { font-size: 1.4rem; margin-bottom: 6px; }
+  .person-name { font-size: 0.82rem; color: var(--gold); margin-bottom: 4px; }
+  .person-role { font-size: 0.72rem; color: var(--text-dim); line-height: 1.5; }
+
+  /* ── LESSONS ─────────────────────────── */
+  .lessons-grid {
+    display: grid; gap: 14px; margin: 24px 0;
+  }
+  .lesson {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 16px 18px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .lesson:hover, .lesson.open { border-left-color: var(--gold); background: #152030; }
+  .lesson-head {
+    font-size: 0.88rem; color: var(--text-light); font-weight: bold; line-height: 1.4;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .lesson-arrow { color: var(--gold-dim); flex-shrink: 0; transition: transform 0.2s; font-size: 0.9rem; }
+  .lesson.open .lesson-arrow { transform: rotate(90deg); }
+  .lesson-body {
+    display: none; margin-top: 12px; font-size: 0.82rem; color: var(--text-dim);
+    line-height: 1.7; border-top: 1px solid var(--border); padding-top: 12px;
+  }
+  .lesson.open .lesson-body { display: block; }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    max-width: 860px; margin: 0 auto; padding: 32px 20px 60px;
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  @media (max-width: 560px) { footer { grid-template-columns: 1fr; } }
+  .footer-block { }
+  .footer-label {
+    font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .footer-text { font-size: 0.8rem; color: var(--text-dim); line-height: 1.6; }
+  .footer-text a { color: var(--gold); text-decoration: none; }
+  .footer-text a:hover { text-decoration: underline; }
+
+  /* ── PROGRESS ────────────────────────── */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--gold); z-index: 200; transition: width 0.1s;
+    width: 0%;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-title">Kheprw</span>
+    <a class="nav-link" href="#leading">The Leading</a>
+    <a class="nav-link" href="#before">Before</a>
+    <a class="nav-link" href="#arrives">The Step</a>
+    <a class="nav-link" href="#evening">That Evening</a>
+    <a class="nav-link" href="#moment">Inner Light</a>
+    <a class="nav-link" href="#warrior">Warrior</a>
+    <a class="nav-link" href="#taught">What KI Taught</a>
+    <a class="nav-link" href="#opened">What It Opened</a>
+    <a class="nav-link" href="#foryou">For You</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A Spiritual Testimony · Quaker Tradition</div>
+    <h1 class="hero-title">The Night I Was Called a Warrior</h1>
+    <div class="hero-sub">First Meetings at the Kheprw Institute, Indianapolis</div>
+    <div class="hero-desc">A leading that began with environmental activism, arrived on a bicycle in the rain, and opened into a decade of transformation.</div>
+    <a href="#leading" class="hero-scroll">Begin Reading ↓</a>
+  </div>
+</section>
+
+<!-- CONTENT GRID -->
+<div class="content">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Sections</div>
+      <a class="toc-link" href="#leading">I. Spiritual Leading</a>
+      <a class="toc-link" href="#before">II. The Years Before</a>
+      <a class="toc-link" href="#arrives">III. The Leading Arrives</a>
+      <a class="toc-link" href="#evening">IV. The Rainy Evening</a>
+      <a class="toc-link" href="#moment">V. Inner Light Moment</a>
+      <a class="toc-link" href="#ki">VI. What KI Was</a>
+      <a class="toc-link" href="#warrior">VII. "You Are a Warrior"</a>
+      <a class="toc-link" href="#taught">VIII. What It Taught</a>
+      <a class="toc-link" href="#opened">IX. What It Opened</a>
+      <a class="toc-link" href="#foryou">X. For You</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Key Terms</div>
+      <div class="glossary-term">
+        <div class="gt-word">Spiritual leading</div>
+        <div class="gt-def">A persistent inner sense of where you are supposed to go — not an opinion or plan, but something felt before it is understood.</div>
+      </div>
+      <div class="glossary-term">
+        <div class="gt-word">Inner Light</div>
+        <div class="gt-def">In Quaker tradition, the divine presence within every person — the basis for the belief that "there is that of God in everyone."</div>
+      </div>
+      <div class="glossary-term">
+        <div class="gt-word">Integrity</div>
+        <div class="gt-def">The Quaker practice of aligning belief and daily life — so that how you live says the same thing as what you believe.</div>
+      </div>
+      <div class="glossary-term">
+        <div class="gt-word">Practitioner-bridge</div>
+        <div class="gt-def">A person who holds sustained relationship with two communities, translates between their frameworks, and remains accountable to both.</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">By Jeff Kisling</div>
+      <div style="font-size:0.73rem;color:var(--text-dim);line-height:1.6;">
+        Member, Bear Creek Monthly Meeting<br>
+        Iowa Yearly Meeting (Conservative)<br>
+        <span style="color:var(--text-dim);font-style:italic;display:block;margin-top:6px;">Originally published at<br>
+        <a href="https://unflinching.blog/2024/07/17/presencing-case-study/" style="color:var(--gold);text-decoration:none;" target="_blank">unflinching.blog</a><br>
+        July 17, 2024</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ARTICLE -->
+  <article>
+
+    <section class="section" id="leading">
+      <div class="section-num">I</div>
+      <h2 class="section-title">What a Spiritual Leading Feels Like</h2>
+      <p>There is a practice I want to speak to before I tell this story, because without it the story loses most of its meaning. In the Quaker tradition in which I was raised — Iowa Yearly Meeting (Conservative), a small branch of Friends that has preserved the practice of unprogrammed, silent worship since 1877 — we speak of <span class="term">spiritual leadings<span class="term-tip">A persistent inner sense of where you are supposed to go — felt before it is understood, persisting even when you have tried to dismiss it.</span></span>. A leading is not an opinion, or a preference, or a plan you have worked out on your own. A leading is something you feel before you understand it, something that arrives from a direction other than your own reasoning, something that persists even when you have tried to dismiss it.</p>
+      <p>My grandmother, Lorene Standing, who shaped my earliest understanding of Quaker faith, said it plainly: <em>God often reveals his will in a series of small steps.</em> She did not mean that God sends a map. She meant that if you attend closely enough, you will notice that you are being moved — that one step becomes possible, and then, if you take it, another becomes visible, and then another. The leading is in the accumulation of steps, not in a single revelation.</p>
+      <blockquote>
+        A leading also tends to be uncomfortable. It will bring you to places you would not have chosen, into rooms you would not have entered on your own initiative, face to face with people whose lives and perspectives require you to revise your understanding of yourself. If it asks nothing of you, it probably is not a leading.
+      </blockquote>
+      <p>I am telling this story for young people working for justice, because I think the structure of a leading — how it feels from the inside, how you recognize it, what it asks of you, what it makes possible — is something that gets lost in activist culture, where we tend to speak more about strategy and analysis than about the quiet, unglamorous, interior process by which the work actually finds us.</p>
+    </section>
+
+    <section class="section" id="before">
+      <div class="section-num">II</div>
+      <h2 class="section-title">The Years Before: A Vision, a Car, and a Pledge</h2>
+      <p>In the early 1970s, soon after my time with the Friends Volunteer Service Mission in Indianapolis — the communal living and community service that followed my refusal to cooperate with the military draft — I was looking at Long's Peak, one of Colorado's high summits, and I could not see it clearly. The air between me and the mountain was thick with smog.</p>
+      <p>Something shifted in me at that moment. I understood that the same logic that had sent my generation to Vietnam — the logic of extraction, of treating the earth and other people's bodies as resources to be used — was also the logic organizing the air I was breathing. The peace testimony I had lived out was not, it turned out, a narrowly military concern. It was a much larger refusal.</p>
+      <div class="highlight">
+        I decided not to own a car. This was not a dramatic gesture. It was a practical conclusion: if I knew that fossil fuel extraction causes harm, what does consistency with that knowledge require? The Quaker tradition has a word for this kind of consistency: <strong style="color:var(--gold);">integrity</strong> — the alignment of belief and practice so that your life says the same thing your convictions say.
+      </div>
+      <p>Forty years later, I was trained as an Action Lead in nonviolent civil disobedience, opposing the Keystone XL pipeline. The environmental movement was beginning, only beginning, to grapple with its own whiteness — that the communities most harmed were overwhelmingly Black, Indigenous, and of color. I knew this intellectually. I did not yet know it in my body. That was about to change.</p>
+    </section>
+
+    <section class="section" id="arrives">
+      <div class="section-num">III</div>
+      <h2 class="section-title">The Leading Arrives</h2>
+      <p>In the summer of 2013, I looked up events for a national environmental day of action. In all of Indiana, there was one listing — at a place I had never heard of: the <strong style="color:var(--text-light);">Kheprw Institute</strong>, on the northeast side of Indianapolis.</p>
+      <p>What I felt when I read that listing was not excitement. It was more like a quiet pressure — a sense that this was where I was supposed to go, without any clear reason why. I had other options. But the <span class="term">Inner Light<span class="term-tip">In Quaker tradition, the divine presence within every person, accessible through stillness and attentiveness. George Fox said: "There is that of God in everyone."</span></span> was pointing at this particular address.</p>
+      <p>I found an old building that had previously been a convenience store in an inner-city neighborhood. But inside it was full of young Black teenagers enthusiastically showing their aquaponics system and a rain barrel enterprise. These were their environmental projects. They were not waiting for others to lead. They were already building alternatives.</p>
+      <p>I sent an email about KI's Open Source Activism project. No reply. After a couple of weeks, the quiet pressure returned. I sent a second email. Eventually: an invitation to meet.</p>
+      <blockquote>
+        The Inner Light, as I have come to understand its character, is patient and persistent. It does not argue. It does not explain. It simply remains present, waiting for you to act on what you already know.
+      </blockquote>
+    </section>
+
+    <section class="section" id="evening">
+      <div class="section-num">IV</div>
+      <h2 class="section-title">A Dark, Rainy Evening — by Bicycle</h2>
+
+      <div class="people-grid">
+        <div class="person-card">
+          <div class="person-icon">🌟</div>
+          <div class="person-name">Imhotep Adisa</div>
+          <div class="person-role">Founder of KI. Gifted at drawing stories out of people. His interview method was a practice of discernment about trust.</div>
+        </div>
+        <div class="person-card">
+          <div class="person-icon">📚</div>
+          <div class="person-name">Miss Fair</div>
+          <div class="person-role">KI elder. When Jeff mentioned being Quaker, she lit up with knowledge of Quakers and the Underground Railroad.</div>
+        </div>
+        <div class="person-card">
+          <div class="person-icon">✊</div>
+          <div class="person-name">Pambana & Alvin</div>
+          <div class="person-role">KI community elders. Part of the leadership circle that held the space for this work — and for this evening's discernment.</div>
+        </div>
+        <div class="person-card">
+          <div class="person-icon">🌱</div>
+          <div class="person-name">~12 teenagers</div>
+          <div class="person-role">Already building aquaponics, harvesting rain, writing code. Deciding whether to let this stranger into their work.</div>
+        </div>
+      </div>
+
+      <p>I arrived on my bicycle on a dark, rainy evening. In my early sixties, white in a Black-led organization, Quaker in an Afrocentric space. I had no particular claim on their time or their trust. I had shown up, which was something. But showing up is only the beginning.</p>
+      <p>I was expecting to talk about programming languages and software projects. Instead, Imhotep looked at me and said: <strong style="color:var(--gold);">"Tell us about yourself."</strong></p>
+      <p>I talked about environmental work, the Keystone Pledge, Riley Children's Hospital. "Tell us some more." I mentioned being Quaker — and Miss Fair lit up, talking with real enthusiasm about Quakers and the Underground Railroad. When she stopped, everyone looked at me. I finally understood this was a real interview. Not hostile — but real. Imhotep was not asking what I did. He was asking who I was, and whether these people could trust me.</p>
+    </section>
+
+    <section class="section" id="moment">
+      <div class="section-num">V</div>
+      <h2 class="section-title">The Inner Light Moment</h2>
+
+      <p>When Imhotep pressed again — "OK, tell us some more" — I remember everyone looking at me. I remember wondering what to say next.</p>
+
+      <div class="moment-box">
+        <div class="moment-label-pill">Pivotal Moment</div>
+        <div class="moment-text">
+          "I remember, with a clarity that has not faded in the years since, the Inner Light telling me what I needed to do. I turned to each person in the room, one by one, and I said: 'Quakers believe there is that of God in everyone — and that includes you, and you, and you…'"
+        </div>
+      </div>
+
+      <p>The very first time I said it, I hesitated slightly — because there was a question forming in that hesitation that I had to answer honestly before I could continue: <em>We Friends always say this. But do you really believe it of a group of people who are different from you? Do you believe it of these specific people?</em></p>
+
+      <p>The answer was <strong style="color:var(--gold);">immediate and emphatic: Yes.</strong> Not as a theological proposition. As something I felt directly — the presence of the divine in each face I was looking at, as immediate and undeniable as the rain on the windows.</p>
+
+      <blockquote>
+        I remember smiling at that moment. And the young person whose eyes I was looking into saw it, too. Each person smiled back at me as I said it to them, and I had the impression they were thinking: of course. As if they had known this about themselves all along, and were waiting to meet someone who knew it also. I strongly felt the presence of the Spirit among us.
+        <span class="attr">— Jeff Kisling, <em>Presencing: Case Study</em>, Unflinching blog, July 17, 2024</span>
+      </blockquote>
+    </section>
+
+    <section class="section" id="ki">
+      <div class="section-num">VI</div>
+      <h2 class="section-title">What the Kheprw Institute Was</h2>
+      <p>The name <em>Kheprw</em> refers to the scarab in ancient Egyptian iconography — the symbol of transformation, of becoming, of the capacity to generate new life out of what is discarded and overlooked. That was exactly what KI was doing: taking a neighborhood that the extractive economy had stripped of resources and generating within it — from within it, by the people who lived there — the infrastructure of a different kind of life.</p>
+      <p>The aquaponics system was not a demonstration project. It was food, grown in a food desert, by young people learning to be stewards of living systems. The rain barrels were not symbolic. They were water, harvested from roofs, available for gardens that would otherwise go dry.</p>
+      <div class="highlight">
+        Imhotep understood that what looks like poverty in Black neighborhoods is not the absence of wealth, but the evidence of extraction. Wealth had been removed from these communities — through redlining, through underfunded schools, through systematic dismantling. The appropriate response was not charity from outside but <strong style="color:var(--gold);">self-reliance from within</strong>.
+      </div>
+    </section>
+
+    <section class="section" id="warrior">
+      <div class="section-num">VII</div>
+      <h2 class="section-title">"Thirty Years? You Are a Warrior."</h2>
+      <p>When I mentioned living car-free for thirty years — explaining how Quakers try to translate what they believe into how they actually live — Imhotep, with a smile on his face, said: <strong style="color:var(--gold);">"Thirty years? You are a warrior."</strong></p>
+      <p>I had never been called that before. The word felt incongruous for a pacifist — and I suspected that was partly Imhotep's intention. But I liked it. Something in me recognized that it was meant seriously. To have maintained a discipline, in a society organized entirely against it, for thirty years without a car: that was a form of endurance. A form of witness. A form of what soldiers experience as keeping to your post.</p>
+      <blockquote>
+        The leading, on its face, was a conversation about programming languages. What it was actually about was whether Jeff Kisling's life was consistent enough with what he said he believed to earn a place in this work.
+      </blockquote>
+    </section>
+
+    <section class="section" id="taught">
+      <div class="section-num">VIII</div>
+      <h2 class="section-title">What the Relationship Taught</h2>
+      <p>Over the years that followed, the relationship between KI and the small group of Friends at North Meadow Circle of Friends deepened into something I would now call a genuine partnership in the tradition of the <span class="term">practitioner-bridge<span class="term-tip">A person who holds sustained relationship with two communities, translates between frameworks without distorting either, and remains accountable to both. Not a representative — a bridge.</span></span>.</p>
+      <p>In practice this looked like: showing up at KI events as a regular participant, not a visitor. Using my photography to create institutional memory for KI's work — images that belonged to their story, not mine. Carrying the partnership to Ohio Valley Yearly Meeting, not to recruit KI into Quaker structures but to widen the circle of Friends who understood what KI was doing.</p>
+      <blockquote>
+        The crucial, essential first step for a white person engaging with communities of color is to find some way to develop actual friendships. Not to attend meetings and vigils. Not to donate. Not to advocate from a distance. To become friends — to share life and story, to let the relationship be real and two-directional, to be changed by the encounter rather than merely educated by it.
+        <span class="attr">— Jeff Kisling, <em>What I Have Learned About Racism</em></span>
+      </blockquote>
+      <p>KI taught me, with increasing clarity, that my earlier understanding of "helping" was wrong. Moving from helping to following is not a small shift. It requires dismantling a fairly deep assumption about who is competent and who is in need — an assumption that, in a racist society, aligns reliably with racial identity in ways that feel natural and are not.</p>
+    </section>
+
+    <section class="section" id="opened">
+      <div class="section-num">IX</div>
+      <h2 class="section-title">What the Leading Opened</h2>
+      <p>A spiritual leading does not end. It opens into the next leading. That is, in fact, one of the surest signs that something was genuine: it does not arrive at a destination. It arrives at a threshold, through which you can see the next step.</p>
+      <p>The Kheprw Institute was, for me, the threshold that made everything that followed possible. Without KI, I would not have understood what mutual aid actually means — not as a concept but as a practice. Three years working with Ronnie James at Des Moines Mutual Aid. The same logic KI had been practicing: anyone who comes is served, not because they deserve it, but because they are there.</p>
+      <p>Without KI, I would not have been ready for the First Nation-Farmer Climate Unity March in September 2017 — 94 miles along the path of the Dakota Access Pipeline from Des Moines to Fort Dodge. The discipline of cross-cultural relationship that KI had given me was exactly what that march required. I met Sikowis Nobiss. The partnership with the Great Plains Action Society, the work at the Indigenous-led Urban Resilience and Innovation Hub in Iowa City, the re-convergence at Scattergood fifty-five years later — all of it traces back to a dark, rainy evening in Indianapolis.</p>
+      <blockquote>
+        A leading does not end. It opens into the next leading. The step I could see in 2013 was: go to the Kheprw Institute. I had no idea where the path led from there.
+      </blockquote>
+    </section>
+
+    <section class="section" id="foryou">
+      <div class="section-num">X</div>
+      <h2 class="section-title">For Young People Working for Justice</h2>
+      <p>The structure of a leading is not specific to my tradition or my generation. Here is what I would want you to know from this story.</p>
+
+      <div class="lessons-grid">
+        <div class="lesson" onclick="toggleLesson(this)">
+          <div class="lesson-head">
+            <span>The leading comes through the work you are already doing.</span>
+            <span class="lesson-arrow">▶</span>
+          </div>
+          <div class="lesson-body">I did not find KI by searching for an organization that would challenge my racial assumptions. I found it because I was doing environmental work, and the Inner Light directed me toward the one event happening in a Black-led organization. If you are already working for justice, the leading you need is probably available through that work, not apart from it.</div>
+        </div>
+        <div class="lesson" onclick="toggleLesson(this)">
+          <div class="lesson-head">
+            <span>Show up before you understand why.</span>
+            <span class="lesson-arrow">▶</span>
+          </div>
+          <div class="lesson-body">I went to KI before I knew what KI was. I arrived on a rainy evening with no clear purpose beyond the sense that I was supposed to be there. The understanding came after the arrival, not before it. If you wait until you understand why before you go, you will not go.</div>
+        </div>
+        <div class="lesson" onclick="toggleLesson(this)">
+          <div class="lesson-head">
+            <span>Let yourself be interviewed.</span>
+            <span class="lesson-arrow">▶</span>
+          </div>
+          <div class="lesson-body">Communities doing serious justice work have developed — explicitly or not — a practice of discernment about who can be trusted. Communities that have been betrayed by well-meaning outsiders need to know who you are. Answer honestly. Do not perform the identity you think they need to see. The honest answer — even the awkward one — is what opens the door.</div>
+        </div>
+        <div class="lesson" onclick="toggleLesson(this)">
+          <div class="lesson-head">
+            <span>Test what you believe by saying it when it matters.</span>
+            <span class="lesson-arrow">▶</span>
+          </div>
+          <div class="lesson-body">Your convictions are not fully yours until they have been tested — not in an argument, but in an encounter. Find the rooms where what you believe will be challenged by the specific reality of the people in front of you. Speak what you believe in those rooms. Be honest about the hesitation. Let the answer be the one that comes after the hesitation, not before it.</div>
+        </div>
+        <div class="lesson" onclick="toggleLesson(this)">
+          <div class="lesson-head">
+            <span>What the other community teaches you is more important than what you bring.</span>
+            <span class="lesson-arrow">▶</span>
+          </div>
+          <div class="lesson-body">I went to KI thinking I had something to offer. What KI gave me was an education I could not have received anywhere else: a direct encounter with what Black community self-reliance looks like from the inside, an understanding of the economic structures of racism that no book had conveyed, and a practical model of what it means to move from helping to following. Arrive expecting to receive more than you give.</div>
+        </div>
+      </div>
+
+      <div class="moment-box" style="margin-top:32px;">
+        <div class="moment-label-pill">Closing</div>
+        <div class="moment-text">
+          That of God in everyone. Not as a slogan. As a fact, encountered directly, in the specific faces of specific people, on a specific rainy evening in Indianapolis. That is what a spiritual leading feels like when it arrives at its destination. That is what it opens.
+        </div>
+      </div>
+
+    </section>
+
+  </article>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-block">
+    <div class="footer-label">About the Author</div>
+    <div class="footer-text">
+      Jeff Kisling is a Quaker activist and researcher who spent his adult life in Indianapolis and is now part of the planning committee for the Decolonial Repair Network. He is a member of Bear Creek Monthly Meeting, Iowa Yearly Meeting (Conservative).
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-label">Source</div>
+    <div class="footer-text">
+      Based on Jeff Kisling's blog post <a href="https://unflinching.blog/2024/07/17/presencing-case-study/" target="_blank"><em>Presencing: Case Study</em></a> (Unflinching blog, July 17, 2024) and the spiritual testimony <em>The Night I Was Called a Warrior</em> (2026).
+    </div>
+  </div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (scrolled / total * 100) + '%';
+});
+
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const tocLinks = document.querySelectorAll('.toc-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  [...navLinks, ...tocLinks].forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Lessons accordion
+function toggleLesson(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.lesson').forEach(l => l.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+// Hero rain
+const heroBg = document.getElementById('hero-bg');
+for (let i = 0; i < 60; i++) {
+  const d = document.createElement('div');
+  d.className = 'rain-line';
+  d.style.left = Math.random() * 100 + '%';
+  d.style.height = (15 + Math.random() * 25) + 'px';
+  d.style.top = (Math.random() * 100) + '%';
+  d.style.animationDuration = (0.6 + Math.random() * 1) + 's';
+  d.style.animationDelay = Math.random() * 2 + 's';
+  heroBg.appendChild(d);
+}
+</script>
+</body>
+</html>
